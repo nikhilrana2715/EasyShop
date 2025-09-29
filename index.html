@@ -1,0 +1,2106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopEasy - Your Online Shopping Destination</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #2874f0;
+            --secondary: #fb641b;
+            --accent: #ff9f00;
+            --light: #f0f0f0;
+            --dark: #212121;
+            --success: #388e3c;
+            --white: #ffffff;
+            --gray: #878787;
+            --shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            --footer-bg: #172337;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 12px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 15px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .search-bar {
+            flex: 1;
+            max-width: 500px;
+            margin: 0 20px;
+            position: relative;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            outline: none;
+            transition: box-shadow 0.3s;
+        }
+
+        .search-bar input:focus {
+            box-shadow: 0 0 0 2px rgba(40, 116, 240, 0.3);
+        }
+
+        .search-bar button {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--primary);
+            cursor: pointer;
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 20px;
+        }
+
+        .header-icons a {
+            color: var(--white);
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 0.8rem;
+            transition: transform 0.2s;
+        }
+
+        .header-icons a:hover {
+            transform: translateY(-2px);
+        }
+
+        .header-icons i {
+            font-size: 1.2rem;
+            margin-bottom: 3px;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            padding: 10px 0;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 15px;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .nav-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: var(--dark);
+            min-width: 60px;
+            font-size: 0.8rem;
+            padding: 5px;
+            transition: color 0.3s;
+        }
+
+        .nav-item:hover {
+            color: var(--primary);
+        }
+
+        .nav-item img {
+            width: 24px;
+            height: 24px;
+            margin-bottom: 5px;
+            object-fit: cover;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+
+        /* Banner Slider */
+        .banner-slider {
+            background-color: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            position: relative;
+            height: 200px;
+        }
+
+        .banner-slide {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(to right, #ff9d00, #ff9f00);
+            color: white;
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        /* Categories Section */
+        .section-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin: 20px 0 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .view-all {
+            font-size: 0.9rem;
+            color: var(--primary);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .view-all:hover {
+            color: var(--secondary);
+        }
+
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .category-item {
+            background-color: var(--white);
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .category-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .category-item img {
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
+            margin-bottom: 10px;
+        }
+
+        .category-item p {
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* Products Section */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .product-card {
+            background-color: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-img {
+            height: 180px;
+            width: 100%;
+            background-color: #f9f9f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+        }
+
+        .product-img img {
+            max-height: 100%;
+            max-width: 100%;
+            object-fit: contain;
+        }
+
+        .product-info {
+            padding: 15px;
+        }
+
+        .product-title {
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            display: -webkit-box;
+            /* -webkit-line-clamp: 2; */
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            height: 2.8em;
+        }
+
+        .product-price {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+        }
+
+        .current-price {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .original-price {
+            text-decoration: line-through;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .discount {
+            color: var(--success);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .add-to-cart {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            width: 100%;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background-color 0.3s;
+        }
+
+        .add-to-cart:hover {
+            background-color: #1665d8;
+        }
+
+        /* Deals Section */
+        .deals-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .deal-card {
+            background: linear-gradient(to right, #ff9f00, #ff9f00);
+            border-radius: 8px;
+            padding: 20px;
+            color: white;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+
+        .deal-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .deal-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .deal-desc {
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .deal-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .deal-button {
+            background-color: white;
+            color: var(--primary);
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .deal-button:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--footer-bg);
+            color: white;
+            padding: 40px 0 20px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        .footer-col h3 {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -8px;
+            width: 40px;
+            height: 2px;
+            background-color: var(--accent);
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul li a {
+            color: #ccc;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s, padding-left 0.3s;
+        }
+
+        .footer-col ul li a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .social-links a {
+            color: #ccc;
+            font-size: 1.2rem;
+            transition: color 0.3s, transform 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            font-size: 0.9rem;
+            color: #ccc;
+            border-top: 1px solid #444;
+            margin-top: 30px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: 15px;
+            padding-right: 15px;
+        }
+
+        /* Bottom Navigation (Mobile) */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 100;
+            display: none;
+        }
+
+        .bottom-nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: var(--dark);
+            font-size: 0.7rem;
+            transition: color 0.3s;
+        }
+
+        .bottom-nav-item i {
+            font-size: 1.2rem;
+            margin-bottom: 3px;
+        }
+
+        .bottom-nav-item.active {
+            color: var(--primary);
+        }
+
+        .bottom-nav-item:hover {
+            color: var(--primary);
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .modal-content {
+            background-color: #fefefe;
+            margin: 5% auto;
+            padding: 20px;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 400px;
+            position: relative;
+            animation: slideIn 0.3s;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .close-modal {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            position: absolute;
+            right: 20px;
+            top: 10px;
+        }
+
+        .close-modal:hover {
+            color: var(--dark);
+        }
+
+        .modal-header {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .modal-header h2 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .tab {
+            flex: 1;
+            text-align: center;
+            padding: 10px;
+            cursor: pointer;
+            transition: color 0.3s, border-bottom 0.3s;
+            border-bottom: 2px solid transparent;
+        }
+
+        .tab.active {
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+
+        .form-footer {
+            margin-top: 15px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .submit-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 4px;
+            width: 100%;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        .submit-btn:hover {
+            background-color: #1665d8;
+        }
+
+        .switch-tab {
+            color: var(--primary);
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* Toast Notification */
+        .toast {
+            visibility: hidden;
+            min-width: 250px;
+            background-color: var(--success);
+            color: white;
+            text-align: center;
+            border-radius: 4px;
+            padding: 16px;
+            position: fixed;
+            z-index: 1000;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0;
+            transition: opacity 0.3s, visibility 0.3s;
+        }
+
+        .toast.show {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        /* Back to Top Button */
+        .back-to-top {
+            display: none;
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            z-index: 99;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            transition: background-color 0.3s, transform 0.3s;
+        }
+
+        .back-to-top:hover {
+            background-color: #1665d8;
+            transform: translateY(-3px);
+        }
+
+        /* Cart Modal */
+        .cart-items {
+            max-height: 300px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-item-img {
+            width: 60px;
+            height: 60px;
+            background-color: #f9f9f9;
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-title {
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+
+        .cart-item-price {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 10px 0;
+            border-top: 1px solid #eee;
+        }
+
+        .checkout-btn {
+            background-color: var(--secondary);
+            margin-top: 15px;
+        }
+
+        .checkout-btn:hover {
+            background-color: #e55a15;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 1024px) {
+            .categories {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .deals-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-wrap: wrap;
+            }
+
+            .logo {
+                order: 1;
+                width: 50%;
+            }
+
+            .header-icons {
+                order: 2;
+                width: 50%;
+                justify-content: flex-end;
+            }
+
+            .search-bar {
+                order: 3;
+                max-width: 100%;
+                margin: 15px 0 0;
+                width: 100%;
+            }
+
+            .categories {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .bottom-nav {
+                display: flex;
+            }
+
+            .modal-content {
+                margin: 10% auto;
+                width: 95%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .categories {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .deals-container {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+
+            .banner-slider {
+                height: 150px;
+            }
+
+            .nav-item {
+                min-width: 50px;
+                font-size: 0.7rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="header-container">
+            <div class="logo" onclick="scrollToTop()">
+                Easy<span>Shop</span>
+            </div>
+
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Search for products, brands and more...">
+                <button onclick="handleSearch()"><i class="fas fa-search"></i></button>
+            </div>
+
+            <div class="header-icons">
+                <a href="#" id="loginBtn">
+                    <i class="fas fa-user"></i>
+                    <span>Login</span>
+                </a>
+                <a href="#" id="cartBtn">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>Cart</span>
+                    <span id="cartCount"
+                        style="display: none; position: absolute; top: -5px; right: -5px; background: var(--secondary); color: white; border-radius: 50%; width: 18px; height: 18px; font-size: 0.7rem; display: flex; align-items: center; justify-content: center;">0</span>
+                </a>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#grocery" class="nav-item">
+                <i class="fas fa-shopping-basket" style="font-size: 24px; margin-bottom: 5px;"></i>
+                <span>Grocery</span>
+            </a>
+            <a href="#mobiles" class="nav-item">
+                <i class="fas fa-mobile-alt" style="font-size: 24px; margin-bottom: 5px;"></i>
+                <span>Mobiles</span>
+            </a>
+            <a href="#fashion" class="nav-item">
+                <i class="fas fa-tshirt" style="font-size: 24px; margin-bottom: 5px;"></i>
+                <span>Fashion</span>
+            </a>
+            <a href="#electronics" class="nav-item">
+                <i class="fas fa-laptop" style="font-size: 24px; margin-bottom: 5px;"></i>
+                <span>Electronics</span>
+            </a>
+
+            <a href="#appliances" class="nav-item">
+                <i class="fas fa-blender" style="font-size: 24px; margin-bottom: 5px;"></i>
+                <span>Appliances</span>
+            </a>
+            <a href="#travel" class="nav-item">
+                <i class="fas fa-plane" style="font-size: 24px; margin-bottom: 5px;"></i>
+                <span>Travel</span>
+            </a>
+            <a href="#beauty" class="nav-item">
+                <i class="fas fa-palette" style="font-size: 24px; margin-bottom: 5px;"></i>
+                <span>Beauty</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Banner Slider -->
+        <div class="banner-slider">
+            <div class="banner-slide">
+                Big Billion Days Sale! Up to 70% Off
+            </div>
+        </div>
+
+        <!-- Categories Section -->
+        <div class="section-title">
+            <h2>Featured Categories</h2>
+            <a href="#categories" class="view-all">View All</a>
+        </div>
+
+        <div class="categories">
+            <div class="category-item">
+                <i class="fas fa-gem" style="font-size: 40px; color: #2874f0;"></i>
+                <p>Membership</p>
+            </div>
+            <div class="category-item">
+                <i class="fas fa-credit-card" style="font-size: 40px; color: #2874f0;"></i>
+                <p>Card Bills</p>
+            </div>
+            <div class="category-item">
+                <i class="fas fa-seedling" style="font-size: 40px; color: #2874f0;"></i>
+                <p>Fresh</p>
+            </div>
+            <div class="category-item">
+                <i class="fas fa-home" style="font-size: 40px; color: #2874f0;"></i>
+                <p>Home</p>
+            </div>
+            <div class="category-item">
+                <i class="fas fa-hotel" style="font-size: 40px; color: #2874f0;"></i>
+                <p>Booking</p>
+            </div>
+        </div>
+
+        <!-- Deals Section -->
+        <div class="section-title">
+            <h2>Deals of the Day</h2>
+            <a href="#deals" class="view-all">View All</a>
+        </div>
+
+        <div class="deals-container">
+            <div class="deal-card">
+                <div class="deal-title">Trinity 2 with 50H Playtime</div>
+                <div class="deal-desc">Special price ₹7,799</div>
+                <div class="deal-price">₹5,999</div>
+                <button class="deal-button">Buy Now</button>
+            </div>
+
+            <div class="deal-card">
+                <div class="deal-title">Enco Buds3 Pro</div>
+                <div class="deal-desc">HD call audio, Ultra light gel</div>
+                <div class="deal-price">₹799</div>
+                <button class="deal-button">Buy Now</button>
+            </div>
+
+            <div class="deal-card">
+                <div class="deal-title">Endeavour Pro</div>
+                <div class="deal-desc">4 Mics | AI-ENx Tech</div>
+                <div class="deal-price">₹1,299</div>
+                <button class="deal-button">Buy Now</button>
+            </div>
+        </div>
+
+        <!-- Products Section -->
+        <div class="section-title">
+            <h2>Suggested For You</h2>
+            <a href="#suggested" class="view-all">View All</a>
+        </div>
+
+        <div class="products-grid">
+            <div class="product-card">
+                <div class="product-img">
+                    <!-- Yaha apni image ka path lagana hai -->
+                    <img src="08.jpg" alt="Men's Cotton T-Shirt" style="width:100%; height:100%; object-fit:cover;">
+                </div>
+               
+                <div class="product-info">
+                    <div class="product-title">Men's Cotton Regular Fit T-Shirt</div>
+                    <div class="product-price">
+                        <span class="current-price">₹399</span>
+                        <span class="original-price">₹999</span>
+                        <span class="discount">60% off</span>
+                    </div>
+                    <button class="add-to-cart" data-id="1" data-name="Men's Cotton T-Shirt" data-price="399">Add to
+                        Cart</button>
+                </div>
+            </div>
+            <div class="product-card">
+
+                <div class="product-img">
+                    <!-- Yaha apni image ka path lagana hai -->
+                    <img src="07.jpg" alt="vivo T4x 5G (6GB RAM, 128GB)"> 
+                    <!-- style="width:100%; height:100%; object-fit:cover;"> -->
+                </div>
+
+                <div class="product-info">
+                    <div class="product-title">vivo T4x 5G (6GB RAM, 128GB)</div>
+                    <div class="product-price">
+                        <span class="current-price">₹13,249</span>
+                        <span class="original-price">₹16,999</span>
+                        <span class="discount">22% off</span>
+                    </div>
+                    <button class="add-to-cart" data-id="2" data-name="vivo T4x 5G" data-price="13249">Add to
+                        Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img">
+                    <!-- Yaha apni image ka path lagana hai -->
+                    <img src="06.jpg" alt="Wireless Bluetooth Headphones">
+                        <!-- style="width:100%; height:100%; object-fit:cover;"> -->
+                </div>
+                <div class="product-info">
+                    <div class="product-title">Wireless Bluetooth Headphones</div>
+                    <div class="product-price">
+                        <span class="current-price">₹1,299</span>
+                        <span class="original-price">₹3,999</span>
+                        <span class="discount">67% off</span>
+                    </div>
+                    <button class="add-to-cart" data-id="3" data-name="Wireless Headphones" data-price="1299">Add to
+                        Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img">
+                    <!-- Yaha apni image ka path lagana hai -->
+                    <img src="05.jpg" alt="Noise ColorFit Smart Watch">
+                        <!-- style="width:100%; height:100%; object-fit:cover;"> -->
+                </div>
+                <div class="product-info">
+                    <div class="product-title">Noise ColorFit Smart Watch</div>
+                    <div class="product-price">
+                        <span class="current-price">₹1,799</span>
+                        <span class="original-price">₹3,999</span>
+                        <span class="discount">55% off</span>
+                    </div>
+                    <button class="add-to-cart" data-id="4" data-name="Noise Smart Watch" data-price="1799">Add to
+                        Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Grocery Products -->
+        <div id="grocery" class="section-title">
+            <h2>Popular Grocery Products</h2>
+            <a href="#grocery" class="view-all">View All</a>
+        </div>
+
+        <div class="products-grid">
+            <div class="product-card">
+                <div class="product-img">
+                    <!-- Yaha apni image ka path lagana hai -->
+                    <img src="04.jpg" alt="Sprite Pet Bottle, 250ml">
+                        <!-- style="width:100%; height:100%; object-fit:cover;"> -->
+                </div>
+                <div class="product-info">
+                    <div class="product-title">Sprite Pet Bottle, 250ml</div>
+                    <div class="product-price">
+                        <span class="current-price">₹34</span>
+                        <span class="original-price">₹40</span>
+                        <span class="discount">15% off</span>
+                    </div>
+                    <button class="add-to-cart" data-id="5" data-name="Sprite Pet Bottle" data-price="34">Add to
+                        Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+               <div class="product-img">
+                    <!-- Yaha apni image ka path lagana hai -->
+                    <img src="03.jpg" alt="Nutraj American Almonds">
+                        <!-- style="width:100%; height:100%; object-fit:cover;"> -->
+                </div>
+                <div class="product-info">
+                    <div class="product-title">Nutraj American Almonds</div>
+                    <div class="product-price">
+                        <span class="current-price">₹299</span>
+                        <span class="original-price">₹399</span>
+                        <span class="discount">25% off</span>
+                    </div>
+                    <button class="add-to-cart" data-id="6" data-name="American Almonds" data-price="299">Add to
+                        Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img">
+                    <!-- Yaha apni image ka path lagana hai -->
+                    <img src="02.jpg" alt="Tide Double Power Detergent">
+                        <!-- style="width:100%; height:100%; object-fit:cover;"> -->
+                </div>
+                <div class="product-info">
+                    <div class="product-title">Tide Double Power Detergent</div>
+                    <div class="product-price">
+                        <span class="current-price">₹120</span>
+                        <span class="original-price">₹145</span>
+                        <span class="discount">20% off</span>
+                    </div>
+                    <button class="add-to-cart" data-id="7" data-name="Tide Detergent" data-price="120">Add to
+                        Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img">
+                    <!-- Yaha apni image ka path lagana hai -->
+                    <img src="01.jpg" alt="Bikaji Namkeen, 45g">
+                        <!-- style="width:90%; height:100%; object-fit:cover;"> -->
+                </div>
+                <div class="product-info">
+                    <div class="product-title">Bikaji Namkeen, 45g</div>
+                    <div class="product-price">
+                        <span class="current-price">₹10</span>
+                        <span class="original-price">₹15</span>
+                        <span class="discount">33% off</span>
+                    </div>
+                    <button class="add-to-cart" data-id="8" data-name="Bikaji Namkeen" data-price="10">Add to
+                        Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Products -->
+        <div id="mobiles" class="section-title">
+            <h2>Popular Smart Mobiles</h2>
+            <a href="#mobiles" class="view-all">View All</a>
+        </div>
+
+        <div class="products-grid">
+            <div class="product-card">
+               <div class="product-img">
+                    <!-- Yaha apni image ka path lagana hai -->
+                    <img src="07.jpg" alt="vivo T4x 5G (6GB RAM, 128GB)">
+                        <!-- style="width:100%; height:100%; object-fit:cover;"> -->
+                </div>
+                <div class="product-info">
+                    <div class="product-title">vivo T4x 5G (6GB RAM, 128GB)</div>
+                    <div class="product-price">
+                        <span class="current-price">₹13,249</span>
+                        <span class="original-price">₹16,999</span>
+                        <span class="discount">22% off</span>
+                    </div>
+                    <button class="add-to-cart" data-id="9" data-name="vivo T4x 5G" data-price="13249">Add to
+                        Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img">
+                    <!-- Yaha apni image ka path lagana hai -->
+                    <img src="18.jpg" alt="Galaxy A56 5G (8GB RAM, 256GB)">
+                        <!-- style="width:100%; height:100%; object-fit:cover;"> -->
+                </div>
+                <div class="product-info">
+                    <div class="product-title">Galaxy A56 5G (8GB RAM, 256GB)</div>
+                    <div class="product-price">
+                        <span class="current-price">₹41,999</span>
+                        <span class="original-price">₹43,999</span>
+                        <span class="discount">5% off</span>
+                    </div>
+                    <button class="add-to-cart" data-id="10" data-name="Galaxy A56 5G" data-price="41999">Add to
+                        Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+               <div class="product-img">
+                    <!-- Yaha apni image ka path lagana hai -->
+                    <img src="19.jpg" alt="Galaxy F56 5G (8GB RAM, 128GB)">
+                        <!-- style="width:100%; height:100%; object-fit:cover;"> -->
+                </div>
+                <div class="product-info">
+                    <div class="product-title">Galaxy F56 5G (8GB RAM, 128GB)</div>
+                    <div class="product-price">
+                        <span class="current-price">₹26,799</span>
+                        <span class="original-price">₹30,999</span>
+                        <span class="discount">13% off</span>
+                    </div>
+                    <button class="add-to-cart" data-id="11" data-name="Galaxy F56 5G" data-price="26799">Add to
+                        Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img">
+                    <!-- Yaha apni image ka path lagana hai -->
+                    <img src="21.jpg" alt="OPPO Reno 14 Pro 5G 512 GB (Pearl White, 12 GB RAM)">
+                        <!-- style="width:100%; height:100%; object-fit:cover;"> -->
+                </div>
+                <div class="product-info">
+                    <div class="product-title">OPPO Reno 14 Pro 5G 512 GB (Pearl White, 12 GB RAM)</div>
+                    <div class="product-price">
+                        <span class="current-price">₹54,999</span>
+                        <span class="original-price">₹60,999</span>
+                        <span class="discount">9% off</span>
+                    </div>
+                    <button class="add-to-cart" data-id="12" data-name="OPPO Reno 14 Pro" data-price="54999">Add to
+                        Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cloths Fashion -->
+        <div id="fashion" class="section-title">
+            <h2>Popular Fashion </h2>
+            <a href="#fashion" class="view-all">View All</a>
+        </div>
+
+        <div class="products-grid">
+            <div class="product-card">
+               <div class="product-img">
+                    <!-- Yaha apni image ka path lagana hai -->
+                    <img src="08.jpg" alt="Men's Cotton T-Shirt">
+                        <!-- style="width:100%; height:100%; object-fit:cover;"> -->
+                </div>
+                <div class="product-info">
+                    <div class="product-title">Men's Casual Shirt</div>
+                    <div class="product-price">
+                        <span class="current-price">₹599</span>
+                        <span class="original-price">₹1,299</span>
+                        <span class="discount">54% off</span>
+                    </div>
+                    <button class="add-to-cart" data-id="13" data-name="Men's Casual Shirt" data-price="599">Add to
+                        Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img">
+                    <!-- Yaha apni image ka path lagana hai -->
+                    <img src="jeans.jpg" alt="Men's Slim Fit Jeans">
+                        <!-- style="width:100%; height:100%; object-fit:cover;"> -->
+                </div>
+                <div class="product-info">
+                    <div class="product-title">Men's Slim Fit Jeans</div>
+                    <div class="product-price">
+                        <span class="current-price">₹799</span>
+                        <span class="original-price">₹1,599</span>
+                        <span class="discount">50% off</span>
+                    </div>
+                    <button class="add-to-cart" data-id="14" data-name="Slim Fit Jeans" data-price="799">Add to
+                        Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img">
+                    <!-- Yaha apni image ka path lagana hai -->
+                    <img src="Women'sDress.jpg" alt="Women's Summer Dress">
+                        <!-- style="width:100%; height:100%; object-fit:cover;"> -->
+                </div>
+                <div class="product-info">
+                    <div class="product-title">Women's Summer Dress</div>
+                    <div class="product-price">
+                        <span class="current-price">₹899</span>
+                        <span class="original-price">₹1,799</span>
+                        <span class="discount">50% off</span>
+                    </div>
+                    <button class="add-to-cart" data-id="15" data-name="Women's Summer Dress" data-price="899">Add to
+                        Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+               <div class="product-img">
+                    <!-- Yaha apni image ka path lagana hai -->
+                    <img src="Shoes.jpg" alt="Sports Running Shoes">
+                        <!-- style="width:100%; height:100%; object-fit:cover;"> -->
+                </div>
+                <div class="product-info">
+                    <div class="product-title">Sports Running Shoes</div>
+                    <div class="product-price">
+                        <span class="current-price">₹1,499</span>
+                        <span class="original-price">₹2,999</span>
+                        <span class="discount">50% off</span>
+                    </div>
+                    <button class="add-to-cart" data-id="16" data-name="Running Shoes" data-price="1499">Add to
+                        Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Popular Electronics -->
+        <div id="electronics" class="section-title">
+            <h2>Popular Electronics</h2>
+            <a href="#electronics" class="view-all">View All</a>
+        </div>
+
+        <div class="products-grid">
+            <div class="product-card">
+               <div class="product-img">
+                    <!-- Yaha apni image ka path lagana hai -->
+                    <img src="Laptop.jpg" alt="HP Pavilion Gaming Laptop">
+                        <!-- style="width:100%; height:100%; object-fit:cover;"> -->
+                </div>
+                <div class="product-info">
+                    <div class="product-title">HP Pavilion Gaming Laptop</div>
+                    <div class="product-price">
+                        <span class="current-price">₹54,990</span>
+                        <span class="original-price">₹64,990</span>
+                        <span class="discount">15% off</span>
+                    </div>
+                    <button class="add-to-cart" data-id="17" data-name="HP Pavilion Laptop" data-price="54990">Add to
+                        Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img">
+                    <!-- Yaha apni image ka path lagana hai -->
+                    <img src="TV.jpg" alt="Samsung 55-inch Smart TV">
+                        <!-- style="width:100%; height:100%; object-fit:cover;"> -->
+                </div>
+                <div class="product-info">
+                    <div class="product-title">Samsung 55-inch Smart TV</div>
+                    <div class="product-price">
+                        <span class="current-price">₹49,999</span>
+                        <span class="original-price">₹59,999</span>
+                        <span class="discount">17% off</span>
+                    </div>
+                    <button class="add-to-cart" data-id="18" data-name="Samsung Smart TV" data-price="49999">Add to
+                        Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+               <div class="product-img">
+                    <!-- Yaha apni image ka path lagana hai -->
+                    <img src="Headphones.jpg" alt="Sony Wireless Headphones">
+                        <!-- style="width:100%; height:100%; object-fit:cover;"> -->
+                </div>
+                <div class="product-info">
+                    <div class="product-title">Sony Wireless Headphones</div>
+                    <div class="product-price">
+                        <span class="current-price">₹8,999</span>
+                        <span class="original-price">₹12,999</span>
+                        <span class="discount">31% off</span>
+                    </div>
+                    <button class="add-to-cart" data-id="19" data-name="Sony Headphones" data-price="8999">Add to
+                        Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img">
+                    <!-- Yaha apni image ka path lagana hai -->
+                    <img src="iPad.jpg" alt="iPad Air 10.9-inch">
+                        <!-- style="width:100%; height:100%; object-fit:cover;"> -->
+                </div>
+                <div class="product-info">
+                    <div class="product-title">iPad Air 10.9-inch</div>
+                    <div class="product-price">
+                        <span class="current-price">₹49,900</span>
+                        <span class="original-price">₹54,900</span>
+                        <span class="discount">9% off</span>
+                    </div>
+                    <button class="add-to-cart" data-id="20" data-name="iPad Air" data-price="49900">Add to
+                        Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Appliances Product -->
+        <div id="appliances" class="section-title">
+            <h2>Popular Smart Appliances</h2>
+            <a href="#appliances" class="view-all">View All</a>
+        </div>
+
+        <div class="products-grid">
+            <div class="product-card">
+                <div class="product-img">
+                    <!-- Yaha apni image ka path lagana hai -->
+                    <img src="Washing.jpg" alt="Samsung Fully Automatic Washing Machine">
+                        <!-- style="width:100%; height:100%; object-fit:cover;"> -->
+                </div>
+                <div class="product-info">
+                    <div class="product-title">Samsung Fully Automatic Washing Machine</div>
+                    <div class="product-price">
+                        <span class="current-price">₹22,490</span>
+                        <span class="original-price">₹28,990</span>
+                        <span class="discount">22% off</span>
+                    </div>
+                    <button class="add-to-cart" data-id="21" data-name="Samsung Washing Machine" data-price="22490">Add
+                        to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img">
+                    <!-- Yaha apni image ka path lagana hai -->
+                    <img src="LG.jpg" alt="LG 260L 3-Star Frost-Free Refrigerator">
+                        <!-- style="width:100%; height:100%; object-fit:cover;"> -->
+                </div>
+                <div class="product-info">
+                    <div class="product-title">LG 260L 3-Star Frost-Free Refrigerator</div>
+                    <div class="product-price">
+                        <span class="current-price">₹24,990</span>
+                        <span class="original-price">₹31,990</span>
+                        <span class="discount">22% off</span>
+                    </div>
+                    <button class="add-to-cart" data-id="22" data-name="LG Refrigerator" data-price="24990">Add to
+                        Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img">
+                    <!-- Yaha apni image ka path lagana hai -->
+                    <img src="AC.jpg" alt="Voltas 1.5 Ton 3-Star Split AC">
+                        <!-- style="width:100%; height:100%; object-fit:cover;"> -->
+                </div>
+                <div class="product-info">
+                    <div class="product-title">Voltas 1.5 Ton 3-Star Split AC</div>
+                    <div class="product-price">
+                        <span class="current-price">₹34,990</span>
+                        <span class="original-price">₹44,990</span>
+                        <span class="discount">22% off</span>
+                    </div>
+                    <button class="add-to-cart" data-id="23" data-name="Voltas AC" data-price="34990">Add to
+                        Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img">
+                    <!-- Yaha apni image ka path lagana hai -->
+                    <img src="Microwave.jpg" alt="Samsung 28L Convection Microwave Oven">
+                        <!-- style="width:100%; height:100%; object-fit:cover;"> -->
+                </div>
+                <div class="product-info">
+                    <div class="product-title">Samsung 28L Convection Microwave Oven</div>
+                    <div class="product-price">
+                        <span class="current-price">₹9,990</span>
+                        <span class="original-price">₹14,990</span>
+                        <span class="discount">33% off</span>
+                    </div>
+                    <button class="add-to-cart" data-id="24" data-name="Samsung Microwave" data-price="9990">Add to
+                        Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Travel Ticket -->
+        <div id="travel" class="section-title">
+            <h2>Popular Travel Deals</h2>
+            <a href="#travel" class="view-all">View All</a>
+        </div>
+
+        <div class="products-grid">
+            <div class="product-card">
+               <div class="product-img">
+                    <!-- Yaha apni image ka path lagana hai -->
+                    <img src="Hotel.jpg" alt="Goa Flight + Hotel Package">
+                        <!-- style="width:100%; height:100%; object-fit:cover;"> -->
+                </div>
+                <div class="product-info">
+                    <div class="product-title">Goa Flight + Hotel Package</div>
+                    <div class="product-price">
+                        <span class="current-price">₹13,900</span>
+                        <span class="original-price">₹17,900</span>
+                        <span class="discount">31% off</span>
+                    </div>
+                    <button class="add-to-cart" data-id="25" data-name="Goa Package" data-price="8999">Book Now</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img">
+                    <!-- Yaha apni image ka path lagana hai -->
+                    <img src="Tour.jpg" alt="Kerala 2N/3D Tour Package">
+                        <!-- style="width:100%; height:100%; object-fit:cover;"> -->
+                </div>
+                <div class="product-info">
+                    <div class="product-title">Kerala 2N/3D Tour Package</div>
+                    <div class="product-price">
+                        <span class="current-price">₹13,499</span>
+                        <span class="original-price">₹17,999</span>
+                        <span class="discount">26% off</span>
+                    </div>
+                    <button class="add-to-cart" data-id="26" data-name="Kerala Package" data-price="12499">Book
+                        Now</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img">
+                    <!-- Yaha apni image ka path lagana hai -->
+                    <img src="Package.jpg" alt="Manali Volvo Package">
+                        <!-- style="width:100%; height:100%; object-fit:cover;"> -->
+                </div>
+                <div class="product-info">
+                    <div class="product-title">Manali Volvo Package</div>
+                    <div class="product-price">
+                        <span class="current-price">₹6,999</span>
+                        <span class="original-price">₹9,999</span>
+                        <span class="discount">30% off</span>
+                    </div>
+                    <button class="add-to-cart" data-id="27" data-name="Manali Package" data-price="6999">Book
+                        Now</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img">
+                    <!-- Yaha apni image ka path lagana hai -->
+                    <img src="Dubai.jpg" alt="Men's Cotton T-Shirt">
+                        <!-- style="width:100%; height:100%; object-fit:cover;"> -->
+                </div>
+                <div class="product-info">
+                    <div class="product-title">Dubai 5N/6D Package with Flights</div>
+                    <div class="product-price">
+                        <span class="current-price">₹45,999</span>
+                        <span class="original-price">₹60,999</span>
+                        <span class="discount">27% off</span>
+                    </div>
+                    <button class="add-to-cart" data-id="28" data-name="Dubai Package" data-price="39999">Book
+                        Now</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Beauty Product -->
+        <div id="beauty" class="section-title">
+            <h2>Popular Beauty Products</h2>
+            <a href="#beauty" class="view-all">View All</a>
+        </div>
+
+        <div class="products-grid">
+            <div class="product-card">
+                <div class="product-img">
+                    <!-- Yaha apni image ka path lagana hai -->
+                    <img src="Cream.jpg" alt="L'ORevitalift Anti-Aging Cream">
+                        <!-- style="width:100%; height:100%; object-fit:cover;"> -->
+                </div>
+                <div class="product-info">
+                    <div class="product-title">L'ORevitalift Anti-Aging Cream</div>
+                    <div class="product-price">
+                        <span class="current-price">₹899</span>
+                        <span class="original-price">₹1,299</span>
+                        <span class="discount">31% off</span>
+                    </div>
+                    <button class="add-to-cart" data-id="29" data-name="Anti-Aging Cream" data-price="899">Add to
+                        Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img">
+                    <!-- Yaha apni image ka path lagana hai -->
+                    <img src="Lipstick.jpg" alt="Maybelline New York Lipstick">
+                        <!-- style="width:100%; height:100%; object-fit:cover;"> -->
+                </div>
+                <div class="product-info">
+                    <div class="product-title">Maybelline New York Lipstick</div>
+                    <div class="product-price">
+                        <span class="current-price">₹299</span>
+                        <span class="original-price">₹499</span>
+                        <span class="discount">40% off</span>
+                    </div>
+                    <button class="add-to-cart" data-id="30" data-name="Maybelline Lipstick" data-price="299">Add to
+                        Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+               <div class="product-img">
+                    <!-- Yaha apni image ka path lagana hai -->
+                    <img src="FOGG.jpg" alt="FOGG Wood Perfume, 100ml">
+                        <!-- style="width:100%; height:100%; object-fit:cover;"> -->
+                </div>
+                <div class="product-info">
+                    <div class="product-title">FOGG Wood Perfume, 100ml</div>
+                    <div class="product-price">
+                        <span class="current-price">₹349</span>
+                        <span class="original-price">₹499</span>
+                        <span class="discount">30% off</span>
+                    </div>
+                    <button class="add-to-cart" data-id="31" data-name="FOGG Perfume" data-price="349">Add to
+                        Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img">
+                    <!-- Yaha apni image ka path lagana hai -->
+                    <img src="Hair.jpg" alt="L'Oreal Paris Hair Serum">
+                        <!-- style="width:100%; height:100%; object-fit:cover;"> -->
+                </div>
+                <div class="product-info">
+                    <div class="product-title">L'Oreal Paris Hair Serum</div>
+                    <div class="product-price">
+                        <span class="current-price">₹499</span>
+                        <span class="original-price">₹699</span>
+                        <span class="discount">29% off</span>
+                    </div>
+                    <button class="add-to-cart" data-id="32" data-name="Hair Serum" data-price="499">Add to
+                        Cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h3>EasyShop</h3>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Press</a></li>
+                    <li><a href="#">Blog</a></li>
+                </ul>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h3>Help</h3>
+                <ul>
+                    <li><a href="#">Payments</a></li>
+                    <li><a href="#">Shipping</a></li>
+                    <li><a href="#">Returns</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Consumer Policy</h3>
+                <ul>
+                    <li><a href="#">Terms of Use</a></li>
+                    <li><a href="#">Security</a></li>
+                    <li><a href="#">Privacy</a></li>
+                    <li><a href="#">Sitemap</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Contact Us</h3>
+                <ul>
+                    <li><a href="#">Email: support@easyshop.com</a></li>
+                    <li><a href="#">Phone: +91 7321068215</a></li>
+                    <li><a href="#">Address: Jharkhand, India</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="copyright">
+            &copy; 2025 EasyShop. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- Bottom Navigation (Mobile) -->
+    <div class="bottom-nav">
+        <a href="#home" class="bottom-nav-item active">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </a>
+        <a href="#play" class="bottom-nav-item">
+            <i class="fas fa-play-circle"></i>
+            <span>Play</span>
+        </a>
+        <a href="#deals" class="bottom-nav-item">
+            <i class="fas fa-tag"></i>
+            <span>Deals</span>
+        </a>
+        <a href="#account" class="bottom-nav-item">
+            <i class="fas fa-user"></i>
+            <span>Account</span>
+        </a>
+        <a href="#cart" class="bottom-nav-item">
+            <i class="fas fa-shopping-cart"></i>
+            <span>Cart</span>
+        </a>
+    </div>
+
+    <!-- Back to Top Button -->
+    <div class="back-to-top" id="backToTop" onclick="scrollToTop()">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <!-- Login/Register Modal -->
+    <div class="modal" id="authModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <div class="modal-header">
+                <h2>Welcome to EasyShop</h2>
+                <p>Sign in or create an account to get started</p>
+            </div>
+
+            <div class="tabs">
+                <div class="tab active" data-tab="login">Login</div>
+                <div class="tab" data-tab="register">Register</div>
+            </div>
+
+            <div class="tab-content active" id="loginContent">
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="loginEmail">Email Address</label>
+                        <input type="email" id="loginEmail" class="form-control" placeholder="Enter your email"
+                            required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" class="form-control" placeholder="Enter your password"
+                            required>
+                    </div>
+                    <div class="form-group">
+                        <div class="form-footer">
+                            <a href="#" id="forgotPassword">Forgot Password?</a>
+                        </div>
+                    </div>
+                    <button type="submit" class="submit-btn">Login to Account</button>
+                </form>
+                <div class="form-footer">
+                    Don't have an account? <a href="#" class="switch-tab" data-tab="register">Register Now</a>
+                </div>
+            </div>
+
+            <div class="tab-content" id="registerContent">
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label for="registerName">Full Name</label>
+                        <input type="text" id="registerName" class="form-control" placeholder="Enter your name"
+                            required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerEmail">Email Address</label>
+                        <input type="email" id="registerEmail" class="form-control" placeholder="Enter your email"
+                            required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPassword">Password</label>
+                        <input type="password" id="registerPassword" class="form-control"
+                            placeholder="Create a password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerConfirm">Confirm Password</label>
+                        <input type="password" id="registerConfirm" class="form-control"
+                            placeholder="Confirm your password" required>
+                    </div>
+                    <button type="submit" class="submit-btn">Create Account</button>
+                </form>
+                <div class="form-footer">
+                    Already have an account? <a href="#" class="switch-tab" data-tab="login">Login Now</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div class="modal" id="cartModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeCartModal">&times;</span>
+            <div class="modal-header">
+                <h2>Your Shopping Cart</h2>
+                <p id="cart-empty-msg">Your cart is empty</p>
+            </div>
+
+            <div class="cart-items" id="cartItems">
+                <!-- Cart items will be added here dynamically -->
+            </div>
+
+            <div class="cart-total" id="cartTotal" style="display: none;">
+                <span>Total:</span>
+                <span id="totalAmount">₹0</span>
+            </div>
+
+            <button class="submit-btn checkout-btn" id="checkoutBtn" style="display: none;">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // DOM Elements
+        const loginBtn = document.getElementById('loginBtn');
+        const cartBtn = document.getElementById('cartBtn');
+        const authModal = document.getElementById('authModal');
+        const cartModal = document.getElementById('cartModal');
+        const closeModal = document.getElementById('closeModal');
+        const closeCartModal = document.getElementById('closeCartModal');
+        const tabs = document.querySelectorAll('.tab');
+        const tabContents = document.querySelectorAll('.tab-content');
+        const switchTabs = document.querySelectorAll('.switch-tab');
+        const loginForm = document.getElementById('loginForm');
+        const registerForm = document.getElementById('registerForm');
+        const searchInput = document.getElementById('searchInput');
+        const backToTop = document.getElementById('backToTop');
+        const toast = document.getElementById('toast');
+        const cartCount = document.getElementById('cartCount');
+        const cartItems = document.getElementById('cartItems');
+        const cartTotal = document.getElementById('cartTotal');
+        const totalAmount = document.getElementById('totalAmount');
+        const checkoutBtn = document.getElementById('checkoutBtn');
+        const cartEmptyMsg = document.getElementById('cart-empty-msg');
+
+        // Cart data
+        let cart = [];
+
+        // Initialize from localStorage if available
+        if (localStorage.getItem('cart')) {
+            cart = JSON.parse(localStorage.getItem('cart'));
+            updateCartUI();
+        }
+
+        // Event Listeners
+        loginBtn.addEventListener('click', function (e) {
+            e.preventDefault();
+            authModal.style.display = 'block';
+        });
+
+        cartBtn.addEventListener('click', function (e) {
+            e.preventDefault();
+            cartModal.style.display = 'block';
+        });
+
+        closeModal.addEventListener('click', function () {
+            authModal.style.display = 'none';
+        });
+
+        closeCartModal.addEventListener('click', function () {
+            cartModal.style.display = 'none';
+        });
+
+        // Close modal when clicking outside
+        window.addEventListener('click', function (e) {
+            if (e.target === authModal) {
+                authModal.style.display = 'none';
+            }
+            if (e.target === cartModal) {
+                cartModal.style.display = 'none';
+            }
+        });
+
+        // Tab switching
+        tabs.forEach(tab => {
+            tab.addEventListener('click', function () {
+                const tabName = this.getAttribute('data-tab');
+
+                // Update active tab
+                tabs.forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+
+                // Show corresponding content
+                tabContents.forEach(content => {
+                    content.classList.remove('active');
+                    if (content.id === `${tabName}Content`) {
+                        content.classList.add('active');
+                    }
+                });
+            });
+        });
+
+        // Switch between login and register
+        switchTabs.forEach(switchTab => {
+            switchTab.addEventListener('click', function (e) {
+                e.preventDefault();
+                const tabName = this.getAttribute('data-tab');
+
+                // Update active tab
+                tabs.forEach(t => t.classList.remove('active'));
+                document.querySelector(`.tab[data-tab="${tabName}"]`).classList.add('active');
+
+                // Show corresponding content
+                tabContents.forEach(content => {
+                    content.classList.remove('active');
+                    if (content.id === `${tabName}Content`) {
+                        content.classList.add('active');
+                    }
+                });
+            });
+        });
+
+        // Form submissions
+        loginForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            showToast('Login successful!', 'success');
+            authModal.style.display = 'none';
+        });
+
+        registerForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            showToast('Registration successful!', 'success');
+
+            // Switch to login tab after registration
+            tabs.forEach(t => t.classList.remove('active'));
+            document.querySelector('.tab[data-tab="login"]').classList.add('active');
+
+            tabContents.forEach(content => {
+                content.classList.remove('active');
+                if (content.id === 'loginContent') {
+                    content.classList.add('active');
+                }
+            });
+        });
+
+        // Search functionality
+        searchInput.addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                handleSearch();
+            }
+        });
+
+        function handleSearch() {
+            const query = searchInput.value.trim();
+            if (query) {
+                showToast(`Searching for: ${query}`, 'info');
+                // In a real application, you would redirect to search results page
+                // window.location.href = `/search?q=${encodeURIComponent(query)}`;
+            }
+        }
+
+        // Add to cart functionality
+        const addToCartButtons = document.querySelectorAll('.add-to-cart');
+        addToCartButtons.forEach(button => {
+            button.addEventListener('click', function () {
+                const id = this.getAttribute('data-id');
+                const name = this.getAttribute('data-name');
+                const price = parseFloat(this.getAttribute('data-price'));
+
+                addToCart(id, name, price);
+            });
+        });
+
+        function addToCart(id, name, price) {
+            // Check if product already in cart
+            const existingItem = cart.find(item => item.id === id);
+
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    id,
+                    name,
+                    price,
+                    quantity: 1
+                });
+            }
+
+            // Save to localStorage
+            localStorage.setItem('cart', JSON.stringify(cart));
+
+            // Update UI
+            updateCartUI();
+
+            // Show success message
+            showToast(`${name} added to cart!`, 'success');
+        }
+
+        function updateCartUI() {
+            // Update cart count
+            const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+            cartCount.textContent = totalItems;
+            cartCount.style.display = totalItems > 0 ? 'flex' : 'none';
+
+            // Update cart modal
+            cartItems.innerHTML = '';
+
+            if (cart.length === 0) {
+                cartEmptyMsg.style.display = 'block';
+                cartTotal.style.display = 'none';
+                checkoutBtn.style.display = 'none';
+            } else {
+                cartEmptyMsg.style.display = 'none';
+                cartTotal.style.display = 'flex';
+                checkoutBtn.style.display = 'block';
+
+                let total = 0;
+
+                cart.forEach(item => {
+                    const itemTotal = item.price * item.quantity;
+                    total += itemTotal;
+
+                    const cartItem = document.createElement('div');
+                    cartItem.className = 'cart-item';
+                    cartItem.innerHTML = `
+                        <div class="cart-item-img">
+                            <div style="width: 50px; height: 50px; background: #f3f3f3; display: flex; align-items: center; justify-content: center; color: #888;">Product</div>
+                        </div>
+                        <div class="cart-item-info">
+                            <div class="cart-item-title">${item.name}</div>
+                            <div class="cart-item-price">₹${item.price} x ${item.quantity}</div>
+                        </div>
+                    `;
+
+                    cartItems.appendChild(cartItem);
+                });
+
+                totalAmount.textContent = `₹${total.toLocaleString()}`;
+            }
+        }
+
+        // Checkout button
+        checkoutBtn.addEventListener('click', function () {
+            showToast('Proceeding to checkout!', 'success');
+            cartModal.style.display = 'none';
+        });
+
+        // Smooth scrolling for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Back to top button
+        window.addEventListener('scroll', function () {
+            if (window.pageYOffset > 300) {
+                backToTop.style.display = 'block';
+            } else {
+                backToTop.style.display = 'none';
+            }
+        });
+
+        
+
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // Toast notification
+        function showToast(message, type = 'info') {
+            toast.textContent = message;
+            toast.style.backgroundColor = type === 'success' ? 'var(--success)' :
+                type === 'error' ? '#d32f2f' : 'var(--primary)';
+            toast.classList.add('show');
+
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // View All functionality
+        document.querySelectorAll('.view-all').forEach(link => {
+            link.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+
+                if (targetId && targetId !== '#') {
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                } else {
+                    showToast('View All clicked!', 'info');
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
